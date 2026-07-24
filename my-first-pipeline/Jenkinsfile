@@ -1,0 +1,49 @@
+pipeline {
+    agent any
+
+    stages {
+
+        stage('Checkout') {
+            steps {
+                echo 'Checking Git Repository'
+
+                git url: 'https://github.com/EcchaBansalAgrawal/Devops.git',
+                    branch: 'main'
+            }
+        }
+
+        stage('Check Project Files') {
+            steps {
+                dir('my-first-pipeline') {
+                    sh 'echo "Project files:"'
+                    sh 'ls -la'
+                    sh 'find src -type f'
+                }
+            }
+        }
+
+        stage('Build') {
+            steps {
+                dir('my-first-pipeline') {
+                    echo 'Building Maven Project'
+                    sh 'mvn clean package'
+                }
+            }
+        }
+
+        stage('Run') {
+            steps {
+                dir('my-first-pipeline') {
+                    echo 'Running Hello.java'
+                    sh 'java -cp target/classes Hello'
+                }
+            }
+        }
+
+        stage('Finish') {
+            steps {
+                echo 'Pipeline Completed Successfully'
+            }
+        }
+    }
+}
